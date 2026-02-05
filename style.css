@@ -1,0 +1,221 @@
+/* ===================== RESET & BASE ===================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body{
+  font-family: "Segoe UI", Roboto, Inter, system-ui, Arial, sans-serif;
+  color: #e8eef8;
+  background: linear-gradient(180deg,#071220 0%, #05101a 60%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* subtle moving texture fixed behind content (won't overlap cards) */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  z-index: -2; /* behind everything */
+  background:
+    radial-gradient(800px 380px at 8% 18%, rgba(64,140,255,0.07), transparent 10%),
+    radial-gradient(700px 320px at 92% 82%, rgba(34,197,94,0.03), transparent 8%);
+  filter: blur(12px);
+  transform: translateZ(0);
+  animation: bgFloat 32s linear infinite;
+}
+@keyframes bgFloat{
+  0%{ transform: translate(0,0); }
+  50%{ transform: translate(-28px,-14px); }
+  100%{ transform: translate(0,0); }
+}
+
+/* Make sure page content sits above the background */
+main, header, footer { position: relative; z-index: 2; }
+
+/* ===================== TOP BAR / LOGO ===================== */
+.top-bar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+}
+
+/* logo */
+.logo-area{ display:flex; flex-direction:column; gap:3px; }
+.logo-text{
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  background: linear-gradient(90deg, #5cc1ff, #9b7bff, #3ee0c6);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: logoShift 6s linear infinite;
+}
+.logo-sub { font-size: 12px; color: rgba(232,238,248,0.7); }
+
+/* logo animation */
+@keyframes logoShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* controls (dropdown) */
+.controls { display:flex; align-items:center; gap:10px; }
+
+/* Safe dropdown styling (don't rely on option:hover across browsers) */
+#locationSelect {
+  padding:8px 12px;
+  border-radius:8px;
+  background: #ffffff;
+  color: #0b1220;
+  border: 1px solid rgba(0,0,0,0.12);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#locationSelect option { color: #0b1220; background: #ffffff; }
+
+/* small accessibility helper */
+.sr-only{
+  position:absolute !important;
+  height:1px;
+  width:1px;
+  overflow:hidden;
+  clip:rect(1px,1px,1px,1px);
+  white-space:nowrap;
+}
+
+/* ===================== MAIN / HERO ===================== */
+main{ width:100%; max-width:1200px; margin: 18px auto; padding: 0 18px; }
+.hero{ padding:28px 6px 20px; }
+.hero-inner{ max-width:980px; }
+.hero h2{ font-size:24px; margin-bottom:10px; color:#f6f9ff; }
+.lead, .hero p{ color:#c9d5ee; margin-bottom:12px; font-size:15px; }
+.hero-details h3{ font-size:16px; margin-top:12px; margin-bottom:8px; color:#eaf2ff; }
+.hero-details ul{ margin-left:18px; color:#c9d5ee; margin-bottom:6px; }
+
+/* ===================== SERVICES GRID ===================== */
+.services-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 10px 0 28px;
+  align-items:start;
+  padding-bottom: 8px;
+  overflow: visible; /* allow cards to lift out */
+}
+
+/* ===================== SERVICE CARD (base) ===================== */
+.service-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:18px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 18px rgba(2,6,23,0.6);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease, border-color .28s ease, opacity .28s ease;
+  position: relative;
+  overflow: visible; /* allow the shine/hover to show */
+  min-height: 180px;
+  z-index: 3; /* ensures cards are above the top-layer content */
+  will-change: transform;
+}
+
+/* sheen overlay */
+.service-card::after{
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255,255,255,0.02), transparent 30%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  mix-blend-mode: screen;
+}
+
+/* Hover lift + stacking fix */
+.service-card:hover{
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 28px 70px rgba(3,9,30,0.72);
+  border-color: rgba(96,165,250,0.18);
+  opacity: 1;
+  z-index: 10; /* bring above siblings */
+}
+.service-card:hover::after{ opacity: 1; }
+
+/* headings and desc */
+.service-card h3, .service-card h2{ font-size:18px; margin-bottom:8px; color:#f6fbff; }
+.service-card .desc{ color:#c9d5ee; font-size:13.6px; margin-bottom:10px; }
+
+/* info list */
+.info{ margin-top:6px; }
+.info dt{ display:block; font-size:12px; color:#9fb0da; margin-top:8px; font-weight:600; }
+.info dd{ margin-left:0; font-size:14px; color:#e8eef8; margin-bottom:6px; }
+
+/* status text default muted so un-updated cards are not bright white */
+.status-text{ font-weight:700; font-size:15px; color: rgba(232,238,248,0.75); }
+
+/* advice text */
+.advice{ color:#cbd8f2; font-size:13px; }
+
+/* small ring for glow effect */
+.ring{
+  position:absolute; right:-20px; top:-18px; width:72px; height:72px; border-radius:50%;
+  pointer-events:none; opacity:.12; transform:rotate(10deg);
+}
+
+/* ===================== STATUS THEMES (JS toggles these classes) ===================== */
+.service-card.status-success{ box-shadow: 0 18px 50px rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.14); }
+.service-card.status-success .status-text{ color: #22c55e; }
+
+.service-card.status-warning{ box-shadow: 0 18px 50px rgba(250,204,21,0.06); border-color: rgba(250,204,21,0.16); }
+.service-card.status-warning .status-text{ color: #facc15; }
+
+.service-card.status-danger{ box-shadow: 0 18px 50px rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.16); }
+.service-card.status-danger .status-text{ color: #ef4444; }
+
+.service-card.status-info{ box-shadow: 0 18px 50px rgba(96,165,250,0.06); border-color: rgba(96,165,250,0.16); }
+.service-card.status-info .status-text{ color: #60a5fa; }
+
+/* ring colors */
+.service-card.status-success .ring{ background: radial-gradient(circle, rgba(34,197,94,0.12), transparent 50%); }
+.service-card.status-warning .ring{ background: radial-gradient(circle, rgba(250,204,21,0.12), transparent 50%); }
+.service-card.status-danger .ring{ background: radial-gradient(circle, rgba(239,68,68,0.12), transparent 50%); }
+.service-card.status-info .ring{ background: radial-gradient(circle, rgba(96,165,250,0.12), transparent 50%); }
+
+/* ===================== NOTES & FOOTER ===================== */
+.notes{ max-width:980px; margin:10px auto 28px; padding: 0 12px; color:#c7d6f7; }
+.notes h3{ font-size:16px; margin-bottom:8px; color:#eef6ff; }
+
+.footer{
+  border-top:1px solid rgba(255,255,255,0.03);
+  padding:20px 10px; text-align:center; color:#9fb1d9; font-size:13px;
+  background: linear-gradient(180deg, rgba(2,6,23,0.02), transparent);
+}
+
+/* ===================== RESPONSIVE TWEAKS ===================== */
+@media (max-width:980px){
+  .logo-text{ font-size:22px; }
+  .top-bar{ padding:14px; gap:10px; }
+  .hero h2{ font-size:20px; }
+  .services-grid{ gap:16px; padding:0 14px 26px; }
+  .service-card{ padding:14px; min-height:150px; }
+}
+@media (max-width:520px){
+  .logo-sub{ display:none; }
+  .controls{ width:100%; justify-content:flex-end; }
+  .top-bar{ flex-wrap:wrap; gap:10px; padding:12px; }
+  .hero{ padding:18px 12px; }
+  main{ padding:0 10px; }
+}
+
+/* small utility */
+kbd{ background:rgba(255,255,255,0.04); padding:4px 6px; border-radius:6px; font-size:12px; color:#dfe9ff; }
